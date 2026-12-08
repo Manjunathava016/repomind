@@ -1,0 +1,14 @@
+[
+    { "question": "how do I define a route", "relevant_files": ["src/flask/sansio/scaffold.py", "docs/quickstart.rst", "docs/api.rst"] },
+    { "question": "how are errors handled", "relevant_files": ["docs/errorhandling.rst", "src/flask/sansio/scaffold.py"] },
+    { "question": "what is the application context", "relevant_files": ["docs/appcontext.rst", "src/flask/ctx.py"] },
+    { "question": "how do I organize an application with blueprints", "relevant_files": ["docs/blueprints.rst", "src/flask/blueprints.py", "src/flask/sansio/blueprints.py"] },
+    { "question": "how do I load configuration from a file", "relevant_files": ["docs/config.rst", "src/flask/config.py"] },
+    { "question": "how do I test my application", "relevant_files": ["docs/testing.rst", "src/flask/testing.py"] },
+    { "question": "how do sessions work", "relevant_files": ["src/flask/sessions.py", "docs/quickstart.rst"] },
+    { "question": "how do I render a template", "relevant_files": ["src/flask/templating.py", "docs/templating.rst", "docs/quickstart.rst"] },
+    { "question": "how do I create a custom command line command", "relevant_files": ["docs/cli.rst", "src/flask/cli.py"] },
+    { "question": "how do I return JSON from a view", "relevant_files": ["src/flask/json/__init__.py", "docs/api.rst", "docs/quickstart.rst"] },
+    { "question": "what is the g object", "relevant_files": ["src/flask/globals.py", "docs/appcontext.rst", "docs/api.rst"] },
+    { "question": "how do I deploy to production", "relevant_files": ["docs/deploying/index.rst", "docs/tutorial/deploy.rst"] }
+]

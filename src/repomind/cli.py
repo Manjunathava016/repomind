@@ -5,6 +5,7 @@ from repomind.ingest.chunker import chunk_files
 from repomind.ingest.loader import load_files, summarize
 from repomind.llm.factory import get_llm
 from repomind.retrieval.index import build_index, search_index
+from repomind.evaluation.retrieval import evaluate, load_questions, missing_gold_files
 
 load_dotenv()
 
@@ -59,6 +60,25 @@ def search(query: str, index_dir: str = "data/index/default", k: int = 5):
         print(f"{r['score']:.3f}  {r['id']}")
         print("   " + r["text"][:150].replace("\n", " "))
 
-
+@app.command(name="eval")
+def eval_retrieval(
+    dataset: str = "evals/datasets/flask.json",
+    index_dir: str = "data/index/flask",
+    k: int = 5,
+):
+    """Score retrieval quality: recall@k and MRR."""
+    questions = load_questions(dataset)
+    missing = missing_gold_files(questions, index_dir)
+    if missing:
+        print("WARNING: these gold files are not in the index (fix the paths):")
+        for p in sorted(missing):
+            print(f"  {p}")
+        print()
+    rows, recall, mrr = evaluate(questions, index_dir, k)
+    for r in rows:
+        rank = r["rank"] or "miss"
+        print(f"  rank {rank!s:>4}  {r['question']}")
+    print(f"\nRecall@{k}: {recall:.2f}   MRR: {mrr:.3f}")
+    
 if __name__ == "__main__":
     app()
