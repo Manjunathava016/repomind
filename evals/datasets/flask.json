@@ -10,5 +10,6 @@
     { "question": "how do I create a custom command line command", "relevant_files": ["docs/cli.rst", "src/flask/cli.py"] },
     { "question": "how do I return JSON from a view", "relevant_files": ["src/flask/json/__init__.py", "docs/api.rst", "docs/quickstart.rst", "docs/patterns/javascript.rst", "docs/views.rst"] },
     { "question": "what is the g object", "relevant_files": ["src/flask/globals.py", "docs/appcontext.rst", "docs/api.rst"] },
-    { "question": "how do I deploy to production", "relevant_files": ["docs/deploying/index.rst", "docs/tutorial/deploy.rst"] }
+    { "question": "how do I deploy to production", "relevant_files": ["docs/deploying/index.rst", "docs/tutorial/deploy.rst"] },
+    { "question": "what does make_response do", "relevant_files": ["src/flask/app.py", "src/flask/helpers.py"] }
 ]
