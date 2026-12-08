@@ -1,6 +1,9 @@
 import typer
+from dotenv import load_dotenv
 
-from repomind.llm.ollama import OllamaLLM
+from repomind.llm.factory import get_llm
+
+load_dotenv()
 
 app = typer.Typer(help="RepoMind: an agentic codebase assistant.")
 
@@ -11,9 +14,9 @@ def main():
 
 
 @app.command()
-def chat(question: str, model: str = "qwen2.5-coder:3b"):
-    """Ask the LLM a question (no retrieval yet)."""
-    llm = OllamaLLM(model=model)
+def chat(question: str, provider: str = "ollama", model: str = ""):
+    """Ask an LLM a question (no retrieval yet)."""
+    llm = get_llm(provider, model or None)
     print(llm.generate([{"role": "user", "content": question}]))
 
 
