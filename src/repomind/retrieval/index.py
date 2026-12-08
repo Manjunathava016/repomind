@@ -74,3 +74,28 @@ def hybrid_search(query: str, index_dir: str, k: int = 5, pool: int = 50, rrf_k:
             fused[int(i)] = fused.get(int(i), 0.0) + 1.0 / (rrf_k + pos + 1)
     top = sorted(fused, key=fused.get, reverse=True)[:k]
     return [{**chunks[i], "score": fused[i]} for i in top]
+
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_reranker = None
+
+
+def get_reranker():
+    global _reranker
+    if _reranker is None:
+        from sentence_transformers import CrossEncoder
+
+        _reranker = CrossEncoder(RERANK_MODEL)
+    return _reranker
+
+
+def rerank_search(query: str, index_dir: str, k: int = 5, candidates: int = 20):
+    """Hybrid search for candidates, then re-score each (question, chunk) pair."""
+    pool = hybrid_search(query, index_dir, k=candidates)
+    pairs = [(query, c["path"] + "\n" + c["text"]) for c in pool]
+    scores = get_reranker().predict(pairs)
+    order = np.argsort(-scores)[:k]
+    return [{**pool[i], "score": float(scores[i])} for i in order]
+
+
+def get_searcher(mode: str):
+    return {"dense": search_index, "hybrid": hybrid_search, "rerank": rerank_search}[mode]

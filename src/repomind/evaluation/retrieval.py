@@ -1,8 +1,7 @@
 import json
 from pathlib import Path
 
-from repomind.retrieval.index import hybrid_search, search_index
-
+from repomind.retrieval.index import get_searcher
 
 def load_questions(path: str) -> list[dict]:
     return json.loads(Path(path).read_text())
@@ -17,7 +16,7 @@ def missing_gold_files(questions: list[dict], index_dir: str) -> set[str]:
 
 
 def evaluate(questions: list[dict], index_dir: str, k: int = 5, mode: str = "dense"):
-    search = hybrid_search if mode == "hybrid" else search_index
+    search = get_searcher(mode)
     rows = []
     for q in questions:
         results = search(q["question"], index_dir, k)
