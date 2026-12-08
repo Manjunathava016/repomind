@@ -45,11 +45,12 @@ def chunk(path: str, size: int = 1000, overlap: int = 200):
 
 
 @app.command()
-def index(path: str, out: str = "data/index/default"):
+@app.command()
+def index(path: str, out: str = "data/index/default", with_path: bool = False):
     """Chunk and embed a folder, then save a searchable index."""
     chunks = chunk_files(load_files(path))
     print(f"Embedding {len(chunks)} chunks...")
-    build_index(chunks, out)
+    build_index(chunks, out, with_path)
     print(f"Saved index to {out}")
 
 

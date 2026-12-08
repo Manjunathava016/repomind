@@ -17,11 +17,14 @@ def get_model():
     return _model
 
 
-def build_index(chunks: list[dict], out_dir: str) -> None:
+def build_index(chunks: list[dict], out_dir: str, with_path: bool = False) -> None:
     """Embed every chunk and save vectors + chunk info to disk."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    texts = [c["text"] for c in chunks]
+    texts = [
+        (f"File: {c['path']}\n{c['text']}" if with_path else c["text"])
+        for c in chunks
+    ]
     vectors = get_model().encode(
         texts, batch_size=32, show_progress_bar=True, normalize_embeddings=True
     )
