@@ -8,7 +8,7 @@
     { "question": "how do sessions work", "relevant_files": ["src/flask/sessions.py", "docs/quickstart.rst"] },
     { "question": "how do I render a template", "relevant_files": ["src/flask/templating.py", "docs/templating.rst", "docs/quickstart.rst"] },
     { "question": "how do I create a custom command line command", "relevant_files": ["docs/cli.rst", "src/flask/cli.py"] },
-    { "question": "how do I return JSON from a view", "relevant_files": ["src/flask/json/__init__.py", "docs/api.rst", "docs/quickstart.rst"] },
+    { "question": "how do I return JSON from a view", "relevant_files": ["src/flask/json/__init__.py", "docs/api.rst", "docs/quickstart.rst", "docs/patterns/javascript.rst", "docs/views.rst"] },
     { "question": "what is the g object", "relevant_files": ["src/flask/globals.py", "docs/appcontext.rst", "docs/api.rst"] },
     { "question": "how do I deploy to production", "relevant_files": ["docs/deploying/index.rst", "docs/tutorial/deploy.rst"] }
 ]
