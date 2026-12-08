@@ -66,6 +66,7 @@ def eval_retrieval(
     dataset: str = "evals/datasets/flask.json",
     index_dir: str = "data/index/flask",
     k: int = 5,
+    mode: str = "dense",
 ):
     """Score retrieval quality: recall@k and MRR."""
     questions = load_questions(dataset)
@@ -75,7 +76,7 @@ def eval_retrieval(
         for p in sorted(missing):
             print(f"  {p}")
         print()
-    rows, recall, mrr = evaluate(questions, index_dir, k)
+    rows, recall, mrr = evaluate(questions, index_dir, k, mode)
     for r in rows:
         rank = r["rank"] or "miss"
         print(f"  rank {rank!s:>4}  {r['question']}")
