@@ -1,0 +1,10 @@
+  rank    1  what does abort do
+  rank    2  what does url_for do
+  rank miss  how do I redirect a user to another page
+  rank    2  how do I run code before every request
+  rank    2  how do I show a one-time message after a form
+  rank    1  how do I send a file to the user for download
+  rank miss  how does flask find the templates folder
+  rank miss  stop the app from crashing when a URL does not exist
+
+Recall@5: 0.62   MRR: 0.438
