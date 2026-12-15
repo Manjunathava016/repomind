@@ -1,0 +1,10 @@
+[
+  {"question": "what does abort do", "relevant_files": ["src/flask/helpers.py"]},
+  {"question": "what does url_for do", "relevant_files": ["src/flask/helpers.py", "src/flask/app.py"]},
+  {"question": "how do I redirect a user to another page", "relevant_files": ["src/flask/helpers.py", "src/flask/sansio/app.py"]},
+  {"question": "how do I run code before every request", "relevant_files": ["src/flask/sansio/scaffold.py", "docs/lifecycle.rst"]},
+  {"question": "how do I show a one-time message after a form", "relevant_files": ["src/flask/helpers.py", "docs/patterns/flashing.rst"]},
+  {"question": "how do I send a file to the user for download", "relevant_files": ["src/flask/helpers.py"]},
+  {"question": "how does flask find the templates folder", "relevant_files": ["src/flask/sansio/scaffold.py"]},
+  {"question": "stop the app from crashing when a URL does not exist", "relevant_files": ["docs/errorhandling.rst", "docs/quickstart.rst"]}
+]
